@@ -22,6 +22,7 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | wizard | `/wizard` | genera uno script bash che ti guida nei passi manuali (credenziali, dashboard, segreti CI) | `npx skills update -g` |
 | codebase-design | `/codebase-design` | vocabolario per progettare moduli "profondi", interfacce, seam | `npx skills update -g` |
 | security-audit | `/security-audit` | audit di sicurezza (Cloudflare): domande/review mirate, o audit completo in 6 fasi con report | `npx skills update -g` |
+| anatomy | `/anatomy <idea>` | figure SVG isometriche interattive che spiegano un concetto come una macchina reale | `npx skills update -g` |
 | diretto | `/diretto` | risposte brevi e strutturate, task uno alla volta, studio a livelli | manuale (questo repo) |
 
 ## Dettagli
@@ -58,6 +59,13 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 - Profili `quick` · `standard` · `deep`, o limitato a cartelle/diff. ⚠️ Costoso: su progetti piccoli usa `quick` + budget di sottoagenti.
 - Snyk MEDIO (W011): legge codice e documenti del progetto analizzato, che potrebbero contenere testo malevolo. Rischio intrinseco di ogni audit.
 
+### anatomy (wheresryan22/anatomy)
+- Concetto → oggetto fisico (es. cache → serratura a cilindro). Output: HTML/SVG standalone o componenti React/Next. Extra: WebGL, 3D (beta), PDF A4.
+- Taglie: Figure 40–80 parti (<1h) · Hero 80–150 (2–4h) · Epic 6h+ (solo col tuo ok). ⚠️ Costosa: sempre molto dettagliata, verifiche via Chrome headless.
+- Requisiti: Node 20.10+, Chrome/Chromium. Copia ~27 MB in `~/.claude/skills/anatomy/` (esempi inclusi).
+- Gallery: pubblica su GitHub (`anatomy-community`) **solo se lo chiedi**, prima dry-run e poi il tuo sì. Invia username, titolo, prompt, modello, minuti e token della sessione (`session.mjs` legge solo il log della sessione corrente, in locale, e ne ricava 2 numeri).
+- Agent Trust Hub MEDIO: legge il log sessione (vedi sopra), lancia Chrome/git/gh, esegue JS in Chrome headless per i controlli, push su repo pubblico (solo pubblicazione).
+
 ## Conflitti noti
 
 | Tra | Su cosa | Chi vince (regola CLAUDE.md) |
@@ -70,4 +78,7 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | wizard ↔ sicurezza | lettura `.env` | vietata in CLAUDE.md |
 | security-audit ↔ `/security-review` (Claude Code) · `/ponytail-audit` | sicurezza | lieve: security-review = modifiche in sospeso; ponytail-audit = qualità generale; security-audit = intero repo, specialistico |
 
-Non ancora installate: Anatomy, ECC.
+| anatomy ↔ Hallmark | Hallmark vieta illustrazioni disegnate nelle pagine | mai una figura Anatomy dentro una pagina Hallmark senza chiedere |
+| anatomy ↔ Ponytail (se acceso) | dettaglio massimo vs minimo | nel dubbio chiede |
+
+Non ancora installate: ECC.
