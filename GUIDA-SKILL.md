@@ -46,6 +46,9 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | jpa-patterns | `/jpa-patterns` | JPA/Hibernate: entità, N+1, transazioni, paginazione (ECC) | `npx skills update -g` |
 | typescript-patterns | `/typescript-patterns` | TypeScript stretto: tipi, narrowing, async, errori (ECC) | `npx skills update -g` |
 | backend-patterns | `/backend-patterns` | backend Node/Express/Next: API, DB, cache, auth, code di lavoro (ECC) | `npx skills update -g` |
+| csharp-testing | `/csharp-testing` | test C#: xUnit, FluentAssertions, NSubstitute, test di integrazione ASP.NET (ECC) | `npx skills update -g` |
+| java-coding-standards | `/java-coding-standards` | stile Java: nomi, immutabilità, Optional, stream, eccezioni (ECC) | `npx skills update -g` |
+| typescript-advanced-types | `/typescript-advanced-types` | tipi TS avanzati: generics, conditional, mapped, template literal | `npx skills update -g` |
 | diretto | `/diretto` | risposte brevi e strutturate, task uno alla volta, studio a livelli | manuale (questo repo) |
 
 ## Dettagli
@@ -101,7 +104,7 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 
 ### Stack backend (SQLite, C#/.NET, Java Spring Boot, TypeScript/Node)
 - Tutte solo testo, nessuno script. dotnet-webapi è ufficiale del team .NET; sqlite-best-practices è community (erayack); le altre 5 sono ECC.
-- Facoltative non installate: `csharp-testing`, `java-coding-standards` (ECC), `typescript-advanced-types` (wshobson). Escluse: `nodejs-core` (serve per contribuire a Node.js stesso), `sqlite-expert`, `java-springboot`, `nodejs-backend-patterns`, `dotnet-best-practices` (troppo brevi o solo indici).
+- Facoltative installate anche loro: `csharp-testing`, `java-coding-standards` (ECC), `typescript-advanced-types` (wshobson, community). Solo testo, nessuno script. Escluse: `nodejs-core` (serve per contribuire a Node.js stesso), `sqlite-expert`, `java-springboot`, `nodejs-backend-patterns`, `dotnet-best-practices` (troppo brevi o solo indici).
 
 ## Conflitti noti
 
@@ -118,6 +121,7 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | anatomy ↔ Hallmark | Hallmark vieta illustrazioni disegnate nelle pagine | mai una figura Anatomy dentro una pagina Hallmark senza chiedere |
 | anatomy ↔ Ponytail (se acceso) | dettaglio massimo vs minimo | nel dubbio chiede |
 | neon-postgres ↔ postgres-patterns | Postgres | lieve: una è specifica di Neon, l'altra generale |
+| csharp-testing ↔ superpowers TDD · Ponytail | regole sui test | csharp-testing dice *come* scrivere test xUnit, non *quando*: decide superpowers; nel dubbio chiede |
 | backend-patterns ↔ api-design · fastapi-patterns | API e backend | lieve: stessi concetti, linguaggi diversi (Node vs Python) |
 | vue-best-practices ↔ vercel-react-best-practices | framework frontend | mai insieme: un progetto usa uno solo dei due |
 | deploy-to-vercel / neon / tailscale ↔ regole | azioni autonome nel cloud o sul sistema | CLAUDE.md: conferma sempre |
