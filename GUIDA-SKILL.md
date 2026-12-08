@@ -3,6 +3,10 @@
 Tutte partono **solo quando le chiami tu** (eccezione: Ponytail come *modalità* è sempre attivo, vedi sotto).
 Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverrides` (skill singole). Regole in `~/.claude/CLAUDE.md`.
 
+**Proposte, mai attivazioni automatiche** (regola in CLAUDE.md, vale per ogni skill, anche superpowers e Anthropic): se una skill servirebbe, Claude chiede "Vuoi usare /X?" e aspetta. Eccezione: le skill richiamate da una che hai chiamato tu (es. `grill-me` → `grilling`). Per superpowers e Anthropic è una regola, non un blocco tecnico.
+
+**Vedere tutte le skill:** `/` nel box messaggi · `claude plugin list` · `npx skills ls -g` · questa guida.
+
 ## Riepilogo
 
 | Skill | Comando | A cosa serve | Aggiornamento |
