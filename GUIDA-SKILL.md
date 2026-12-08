@@ -23,6 +23,11 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | codebase-design | `/codebase-design` | vocabolario per progettare moduli "profondi", interfacce, seam | `npx skills update -g` |
 | security-audit | `/security-audit` | audit di sicurezza (Cloudflare): domande/review mirate, o audit completo in 6 fasi con report | `npx skills update -g` |
 | anatomy | `/anatomy <idea>` | figure SVG isometriche interattive che spiegano un concetto come una macchina reale | `npx skills update -g` |
+| fastapi-patterns | `/fastapi-patterns` | FastAPI: struttura, Pydantic v2, dependency injection, auth, transazioni (ECC) | `npx skills update -g` |
+| postgres-patterns | `/postgres-patterns` | PostgreSQL: schema, indici, query, sicurezza (ECC) | `npx skills update -g` |
+| database-migrations | `/database-migrations` | migrazioni DB sicure e reversibili (ECC) | `npx skills update -g` |
+| docker-patterns | `/docker-patterns` | Docker e Compose: reti, volumi, sicurezza container (ECC) | `npx skills update -g` |
+| api-design | `/api-design` | REST: risorse, status code, paginazione, errori, versioning (ECC) | `npx skills update -g` |
 | diretto | `/diretto` | risposte brevi e strutturate, task uno alla volta, studio a livelli | manuale (questo repo) |
 
 ## Dettagli
@@ -81,4 +86,4 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | anatomy ↔ Hallmark | Hallmark vieta illustrazioni disegnate nelle pagine | mai una figura Anatomy dentro una pagina Hallmark senza chiedere |
 | anatomy ↔ Ponytail (se acceso) | dettaglio massimo vs minimo | nel dubbio chiede |
 
-Non ancora installate: ECC.
+ECC (affaan-m/ECC): non installato come plugin (328 skill, hook, sovrapposizioni). Prese solo 5 skill "pattern" per lo stack FastAPI + PostgreSQL + Docker; tutte valutate a rischio basso. Da evitare: `python-testing` (3ª regola sui test), `prompt-caching-strategy` e `cost-aware-llm-pipeline` (coperte da `claude-api`).
