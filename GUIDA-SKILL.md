@@ -1,0 +1,58 @@
+# Guida skill installate
+
+Tutte partono **solo quando le chiami tu** (eccezione: Ponytail come *modalità* è sempre attivo, vedi sotto).
+Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverrides` (skill singole). Regole in `~/.claude/CLAUDE.md`.
+
+## Riepilogo
+
+| Skill | Comando | A cosa serve | Aggiornamento |
+|---|---|---|---|
+| Hallmark | `/hallmark <prompt>` · `redesign <path>` · `audit <path>` | pagine web **nuove** che non sembrano fatte dall'AI | auto (plugin) |
+| Impeccable | `/impeccable <comando> [target]` | **rifinire / valutare** UI esistenti, anche app native | auto (plugin) |
+| Ponytail | `/ponytail lite\|full\|ultra\|off` | modalità "senior dev pigro": modifica più piccola che risolve | auto (plugin) |
+| ponytail-review | `/ponytail-review` | review di una modifica | auto (plugin) |
+| ponytail-audit | `/ponytail-audit` | audit di tutto il repo, non modifica nulla | auto (plugin) |
+| ponytail-debt | `/ponytail-debt` | elenco dei commenti `shortcut:` lasciati | auto (plugin) |
+| ponytail-gain / -help | `/ponytail-gain` · `/ponytail-help` | risparmi misurati · guida rapida | auto (plugin) |
+| grill-me / grilling | `/grill-me <piano>` o scrivi "grill" | interrogatorio spietato su un piano o una decisione | `npx skills update -g` |
+| wizard | `/wizard` | genera uno script bash che ti guida nei passi manuali (credenziali, dashboard, segreti CI) | `npx skills update -g` |
+| codebase-design | `/codebase-design` | vocabolario per progettare moduli "profondi", interfacce, seam | `npx skills update -g` |
+| diretto | `/diretto` | risposte brevi e strutturate, task uno alla volta, studio a livelli | manuale (questo repo) |
+
+## Dettagli
+
+### Hallmark (nutlope/hallmark)
+- 16 regole fisse anti-"look da AI": colori/font solo via token, niente gradienti viola-blu, niente card in card, niente emoji-icone, mai numeri o testimonial inventati, ~80 parole per schermata.
+- Flusso: legge il progetto → 1 domanda (materiale, pubblico, azione, tono) → pesca un tema → costruisce → lint.
+- Crea `.hallmark/`, `tokens.css`, `base.css`. Serve Node. ~5x token di una build normale.
+- `TOGETHER_API_KEY` impostata → genera immagini via Together AI; senza, nessuna chiamata esterna.
+
+### Impeccable (pbakaus/impeccable)
+- Modalità: Persuade (landing) · Operate (app) · Read (docs) · Experience (portfolio).
+- Comandi: `shape` `init` `document` `extract` · `critique` `audit` · `polish` `bolder` `quieter` `distill` `harden` `onboard` · `animate` `colorize` `typeset` `layout` `delight` `overdrive` · `clarify` `adapt` `optimize` · `live` `generate`.
+- Usa `PRODUCT.md` e `DESIGN.md`. Hook rilevatore spento ovunque (`IMPECCABLE_HOOK_DISABLED=1`); per riaccenderlo togli la variabile.
+
+### Ponytail (DietrichGebert/ponytail)
+- **Modalità sempre attiva** (hook a inizio sessione, livello full): regole + mappa del codebase in ogni sessione. Spegnere nella sessione: `/ponytail off` o "stop ponytail". Spegnere sempre: `PONYTAIL_DEFAULT_MODE=off` in `settings.json` → `env`.
+- Livelli: lite (propone l'opzione minima, scegli tu) · full (applica il minimo) · ultra (mette in discussione la richiesta).
+- Barra sopra il prompt nascosta (`~/.claude/.ponytail-band` = off); riattivare: `/ponytail band on`.
+- Registro CSV locale attivo in `~/.config/ponytail/band/`; webhook spento.
+
+### Matt Pocock (mattpocock/skills) — installate solo 4 su 27
+- `grill-me` rimanda a `grilling`: per questo `grilling` non è bloccata, ma parte solo se scrivi "grill".
+- `wizard`: legge setup e workflow per capire i passi; **non legge `.env`** (regola in CLAUDE.md). Lo script lo lanci tu.
+- `codebase-design`: file extra `DEEPENING.md`, `DESIGN-IT-TWICE.md`.
+- Le altre 23 (tdd, code-review, to-spec, to-tickets, handoff…) non installate: coperte da superpowers o servono solo con GitHub Issues.
+
+## Conflitti noti
+
+| Tra | Su cosa | Chi vince (regola CLAUDE.md) |
+|---|---|---|
+| Hallmark ↔ Impeccable | animazioni, immagini stock/illustrazioni, contenuti mancanti, domande iniziali | mai insieme nello stesso compito |
+| Ponytail ↔ Hallmark/Impeccable | minimo vs ricchezza del design | la skill chiamata; nel dubbio chiede |
+| Ponytail ↔ superpowers TDD | test sulle modifiche banali | superpowers se richiede TDD; nel dubbio chiede |
+| Ponytail ↔ codebase-design | niente astrazioni vs moduli progettati | nel dubbio chiede |
+| Ponytail ↔ diretto | 1–2 righe finali di rischi vs niente riassunti | lieve: sono avvisi, non riassunti |
+| wizard ↔ sicurezza | lettura `.env` | vietata in CLAUDE.md |
+
+Non ancora installate: Cloudflare security-audit, Anatomy, ECC.
