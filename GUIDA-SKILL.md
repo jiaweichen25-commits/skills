@@ -1,6 +1,6 @@
 # Guida skill installate
 
-Tutte partono **solo quando le chiami tu** (eccezione: Ponytail come *modalità* è sempre attivo, vedi sotto).
+Tutte partono **solo quando le chiami tu**, Ponytail compreso (modalità spenta di default).
 Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverrides` (skill singole). Regole in `~/.claude/CLAUDE.md`.
 
 **Proposte, mai attivazioni automatiche** (regola in CLAUDE.md, vale per ogni skill, anche superpowers e Anthropic): se una skill servirebbe, Claude chiede "Vuoi usare /X?" e aspetta. Eccezione: le skill richiamate da una che hai chiamato tu (es. `grill-me` → `grilling`). Per superpowers e Anthropic è una regola, non un blocco tecnico.
@@ -37,7 +37,8 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 - Usa `PRODUCT.md` e `DESIGN.md`. Hook rilevatore spento ovunque (`IMPECCABLE_HOOK_DISABLED=1`); per riaccenderlo togli la variabile.
 
 ### Ponytail (DietrichGebert/ponytail)
-- **Modalità sempre attiva** (hook a inizio sessione, livello full): regole + mappa del codebase in ogni sessione. Spegnere nella sessione: `/ponytail off` o "stop ponytail". Spegnere sempre: `PONYTAIL_DEFAULT_MODE=off` in `settings.json` → `env`.
+- **Modalità spenta di default** (`PONYTAIL_DEFAULT_MODE=off` in `settings.json` → `env`). Accendere nella sessione: `/ponytail` (o `lite`/`ultra`): carica regole + mappa del codebase. Spegnere: `/ponytail off` o "stop ponytail". Per riaverla sempre attiva: togli la variabile.
+- Quando è accesa valgono le regole in CLAUDE.md: minimo se basta chiaramente, nel dubbio chiede.
 - Livelli: lite (propone l'opzione minima, scegli tu) · full (applica il minimo) · ultra (mette in discussione la richiesta).
 - Barra sopra il prompt nascosta (`~/.claude/.ponytail-band` = off); riattivare: `/ponytail band on`.
 - Registro CSV locale attivo in `~/.config/ponytail/band/`; webhook spento.
