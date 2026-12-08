@@ -21,6 +21,7 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | grill-me / grilling | `/grill-me <piano>` o scrivi "grill" | interrogatorio spietato su un piano o una decisione | `npx skills update -g` |
 | wizard | `/wizard` | genera uno script bash che ti guida nei passi manuali (credenziali, dashboard, segreti CI) | `npx skills update -g` |
 | codebase-design | `/codebase-design` | vocabolario per progettare moduli "profondi", interfacce, seam | `npx skills update -g` |
+| security-audit | `/security-audit` | audit di sicurezza (Cloudflare): domande/review mirate, o audit completo in 6 fasi con report | `npx skills update -g` |
 | diretto | `/diretto` | risposte brevi e strutturate, task uno alla volta, studio a livelli | manuale (questo repo) |
 
 ## Dettagli
@@ -49,6 +50,14 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 - `codebase-design`: file extra `DEEPENING.md`, `DESIGN-IT-TWICE.md`.
 - Le altre 23 (tdd, code-review, to-spec, to-tickets, handoff…) non installate: coperte da superpowers o servono solo con GitHub Issues.
 
+### security-audit (cloudflare/security-audit-skill)
+- **Guidance** (predefinito): domande e review mirate, nessun file scritto. **Full audit** solo se chiedi "audit completo / pen test / report".
+- Full audit: ricognizione → caccia con sottoagenti → verifica di ogni candidato → `findings.json` + validatori Node → seconda verifica → `REPORT.md`.
+- Output fuori dal progetto: `~/security-audit-skill/<repo>/run-N/`. Non modifica il codice, descrive le correzioni.
+- Esegue codice solo in sandbox (niente rete); su Windows di solito solo analisi statica → casi `needs_validation`. Mai test su sistemi live.
+- Profili `quick` · `standard` · `deep`, o limitato a cartelle/diff. ⚠️ Costoso: su progetti piccoli usa `quick` + budget di sottoagenti.
+- Snyk MEDIO (W011): legge codice e documenti del progetto analizzato, che potrebbero contenere testo malevolo. Rischio intrinseco di ogni audit.
+
 ## Conflitti noti
 
 | Tra | Su cosa | Chi vince (regola CLAUDE.md) |
@@ -59,5 +68,6 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | Ponytail ↔ codebase-design | niente astrazioni vs moduli progettati | nel dubbio chiede |
 | Ponytail ↔ diretto | 1–2 righe finali di rischi vs niente riassunti | lieve: sono avvisi, non riassunti |
 | wizard ↔ sicurezza | lettura `.env` | vietata in CLAUDE.md |
+| security-audit ↔ `/security-review` (Claude Code) · `/ponytail-audit` | sicurezza | lieve: security-review = modifiche in sospeso; ponytail-audit = qualità generale; security-audit = intero repo, specialistico |
 
-Non ancora installate: Cloudflare security-audit, Anatomy, ECC.
+Non ancora installate: Anatomy, ECC.
