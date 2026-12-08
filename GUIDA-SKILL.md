@@ -39,6 +39,13 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | pwa-development | `/pwa-development` | PWA: manifest, service worker, cache, Workbox, offline | `npx skills update -g` |
 | htmx | `/htmx` | HTMX: interattività con attributi HTML (con Jinja2 + FastAPI) | `npx skills update -g` |
 | deploy-to-vercel | `/deploy-to-vercel` | deploy su Vercel: git push, CLI, anteprima | `npx skills update -g` |
+| sqlite-best-practices | `/sqlite-best-practices` | SQLite: configurazione (WAL…), schema, query, prestazioni | `npx skills update -g` |
+| dotnet-webapi | `/dotnet-webapi` | ASP.NET Core Web API: endpoint, OpenAPI, errori (ufficiale .NET) | `npx skills update -g` |
+| dotnet-patterns | `/dotnet-patterns` | C# idiomatico: DI, async, EF Core, Minimal API (ECC) | `npx skills update -g` |
+| springboot-patterns | `/springboot-patterns` | Spring Boot: REST, service, DTO, eccezioni, cache (ECC) | `npx skills update -g` |
+| jpa-patterns | `/jpa-patterns` | JPA/Hibernate: entità, N+1, transazioni, paginazione (ECC) | `npx skills update -g` |
+| typescript-patterns | `/typescript-patterns` | TypeScript stretto: tipi, narrowing, async, errori (ECC) | `npx skills update -g` |
+| backend-patterns | `/backend-patterns` | backend Node/Express/Next: API, DB, cache, auth, code di lavoro (ECC) | `npx skills update -g` |
 | diretto | `/diretto` | risposte brevi e strutturate, task uno alla volta, studio a livelli | manuale (questo repo) |
 
 ## Dettagli
@@ -92,6 +99,10 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
   - **mongodb-schema-design (MEDIO):** può leggere i log delle query lente di Atlas, solo se scegli quella fonte.
   - **mysql:** pubblicizza l'hosting PlanetScale; scarica i riferimenti da GitHub mentre lavora.
 
+### Stack backend (SQLite, C#/.NET, Java Spring Boot, TypeScript/Node)
+- Tutte solo testo, nessuno script. dotnet-webapi è ufficiale del team .NET; sqlite-best-practices è community (erayack); le altre 5 sono ECC.
+- Facoltative non installate: `csharp-testing`, `java-coding-standards` (ECC), `typescript-advanced-types` (wshobson). Escluse: `nodejs-core` (serve per contribuire a Node.js stesso), `sqlite-expert`, `java-springboot`, `nodejs-backend-patterns`, `dotnet-best-practices` (troppo brevi o solo indici).
+
 ## Conflitti noti
 
 | Tra | Su cosa | Chi vince (regola CLAUDE.md) |
@@ -107,6 +118,7 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | anatomy ↔ Hallmark | Hallmark vieta illustrazioni disegnate nelle pagine | mai una figura Anatomy dentro una pagina Hallmark senza chiedere |
 | anatomy ↔ Ponytail (se acceso) | dettaglio massimo vs minimo | nel dubbio chiede |
 | neon-postgres ↔ postgres-patterns | Postgres | lieve: una è specifica di Neon, l'altra generale |
+| backend-patterns ↔ api-design · fastapi-patterns | API e backend | lieve: stessi concetti, linguaggi diversi (Node vs Python) |
 | vue-best-practices ↔ vercel-react-best-practices | framework frontend | mai insieme: un progetto usa uno solo dei due |
 | deploy-to-vercel / neon / tailscale ↔ regole | azioni autonome nel cloud o sul sistema | CLAUDE.md: conferma sempre |
 
