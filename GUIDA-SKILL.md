@@ -28,6 +28,17 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 | database-migrations | `/database-migrations` | migrazioni DB sicure e reversibili (ECC) | `npx skills update -g` |
 | docker-patterns | `/docker-patterns` | Docker e Compose: reti, volumi, sicurezza container (ECC) | `npx skills update -g` |
 | api-design | `/api-design` | REST: risorse, status code, paginazione, errori, versioning (ECC) | `npx skills update -g` |
+| neon | `/neon` | panoramica Neon (Postgres cloud gratis, Auth, Storage, Functions), setup CLI | `npx skills update -g` |
+| neon-postgres | `/neon-postgres` | Neon: connessioni, branching, migrazioni, limiti piano gratis, scale-to-zero | `npx skills update -g` |
+| tailscale | `/tailscale` | VPN mesh: installazione, exit node, accessi (grants), Docker, Serve/Funnel | `npx skills update -g` |
+| mongodb-schema-design | `/mongodb-schema-design` | MongoDB: modellazione, embed vs reference, migrazione da SQL | `npx skills update -g` |
+| mongodb-connection | `/mongodb-connection` | MongoDB: pool di connessioni, timeout, driver | `npx skills update -g` |
+| mysql | `/mysql` | MySQL/InnoDB: schema, indici, lock, operazioni (PlanetScale) | `npx skills update -g` |
+| vercel-react-best-practices | `/vercel-react-best-practices` | React/Next: prestazioni (Vercel) | `npx skills update -g` |
+| vue-best-practices | `/vue-best-practices` | Vue 3: Composition API, `<script setup>`, TS, Pinia, Router | `npx skills update -g` |
+| pwa-development | `/pwa-development` | PWA: manifest, service worker, cache, Workbox, offline | `npx skills update -g` |
+| htmx | `/htmx` | HTMX: interattività con attributi HTML (con Jinja2 + FastAPI) | `npx skills update -g` |
+| deploy-to-vercel | `/deploy-to-vercel` | deploy su Vercel: git push, CLI, anteprima | `npx skills update -g` |
 | diretto | `/diretto` | risposte brevi e strutturate, task uno alla volta, studio a livelli | manuale (questo repo) |
 
 ## Dettagli
@@ -71,6 +82,16 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 - Gallery: pubblica su GitHub (`anatomy-community`) **solo se lo chiedi**, prima dry-run e poi il tuo sì. Invia username, titolo, prompt, modello, minuti e token della sessione (`session.mjs` legge solo il log della sessione corrente, in locale, e ne ricava 2 numeri).
 - Agent Trust Hub MEDIO: legge il log sessione (vedi sopra), lancia Chrome/git/gh, esegue JS in Chrome headless per i controlli, push su repo pubblico (solo pubblicazione).
 
+### Stack (Neon, Tailscale, MongoDB, MySQL, React, Vue, PWA, HTMX, Vercel)
+- Ufficiali: neon, neon-postgres (Neon) · tailscale · mongodb-* (MongoDB) · mysql (PlanetScale) · vercel-react-best-practices, deploy-to-vercel (Vercel). Community: vue-best-practices (vuejs-ai, **non** il team Vue), pwa-development, htmx.
+- Escluse: mongodb-query-optimizer (richiede MongoDB MCP), sqlite (pensata per Tauri, impone TDD), vercel-cli-with-tokens (legge token da `.env`). Jinja2: nessuna skill valida, basta fastapi-patterns + htmx.
+- Avvisi Snyk verificati:
+  - **neon / neon-postgres (ALTO):** stringhe di connessione nel contesto, scrittura di `DATABASE_URL` in `.env`, comandi distruttivi (`neon claim delete`, `neon branches reset`, `computes delete`). → regole in CLAUDE.md: mai stampare segreti, conferma prima di cancellare/resettare.
+  - **tailscale (MEDIO):** legge la documentazione online; installazione con `curl … | sh` e `sudo`. → conferma prima di installare.
+  - **deploy-to-vercel (MEDIO):** Snyk cita script `deploy.sh` verso server esterni, ma la versione installata contiene **solo SKILL.md** (analisi vecchia). Da sola fa link e deploy `--temporary` senza chiedere → conferma obbligatoria in CLAUDE.md; `--prod` solo su richiesta esplicita.
+  - **mongodb-schema-design (MEDIO):** può leggere i log delle query lente di Atlas, solo se scegli quella fonte.
+  - **mysql:** pubblicizza l'hosting PlanetScale; scarica i riferimenti da GitHub mentre lavora.
+
 ## Conflitti noti
 
 | Tra | Su cosa | Chi vince (regola CLAUDE.md) |
@@ -85,5 +106,8 @@ Blocchi in `~/.claude/settings.json`: `permissions.deny` (plugin) e `skillOverri
 
 | anatomy ↔ Hallmark | Hallmark vieta illustrazioni disegnate nelle pagine | mai una figura Anatomy dentro una pagina Hallmark senza chiedere |
 | anatomy ↔ Ponytail (se acceso) | dettaglio massimo vs minimo | nel dubbio chiede |
+| neon-postgres ↔ postgres-patterns | Postgres | lieve: una è specifica di Neon, l'altra generale |
+| vue-best-practices ↔ vercel-react-best-practices | framework frontend | mai insieme: un progetto usa uno solo dei due |
+| deploy-to-vercel / neon / tailscale ↔ regole | azioni autonome nel cloud o sul sistema | CLAUDE.md: conferma sempre |
 
 ECC (affaan-m/ECC): non installato come plugin (328 skill, hook, sovrapposizioni). Prese solo 5 skill "pattern" per lo stack FastAPI + PostgreSQL + Docker; tutte valutate a rischio basso. Da evitare: `python-testing` (3ª regola sui test), `prompt-caching-strategy` e `cost-aware-llm-pipeline` (coperte da `claude-api`).
